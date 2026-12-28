@@ -42,13 +42,13 @@ export const experience = {
   // Words in [brackets|label] are drawn as annotated objects.
   line: 'Before a model can [see|scene understanding], a [person|careful annotator] has to look, decide, and [look again|quality check].',
   duties: [
-    { title: 'Annotation', text: 'Labelled images and video for computer vision workflows, following detailed guidelines and quality standards.' },
-    { title: 'Scene understanding', text: 'Analysed visual data to classify objects, actions and the context around them.' },
+    { title: 'Autonomous Vehicle', text: 'Annotated road scenes: vehicles, pedestrians, lane markings, traffic signs and the surroundings. Evaluated how the vehicle itself was driven, and flagged illegal, unsafe or aggressive driving.' },
+    { title: 'Human Dense Egocentric', text: 'Analysed video and annotated human actions, activities and interactions in context. Flagged illegal, inappropriate and privacy-sensitive content, following project guidelines.' },
     { title: 'Evaluation', text: 'Evaluated datasets and AI data, looking for errors and gaps before they reached training.' },
     { title: 'Quality', text: 'Reviewed annotations for accuracy and for consistency from one item to the next.' },
   ],
   tools: 'SuperAnnotate and Humanloop',
-  note: 'Client and project details are confidential, so they are not described here.',
+  note: 'The client is confidential, so it is not named here.',
 };
 
 export const beyond = {
