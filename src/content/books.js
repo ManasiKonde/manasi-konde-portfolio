@@ -11,7 +11,7 @@ export const books = [
   },
   {
     id: 'five-survive',
-    label: 'Reading now',
+    label: 'A recent favourite',
     title: 'Five Survive',
     author: 'Holly Jackson',
     note: 'An amazing thriller that makes you sit on the edge of your bed.',
