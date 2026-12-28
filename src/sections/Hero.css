@@ -1,0 +1,27 @@
+.hero { --wall: #d5dbe0; position: relative; overflow: hidden; container-type: size; height: clamp(560px, calc(100svh - 64px), 62vw); background: var(--wall); }
+.hero-text { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 4.5cqh var(--gutter) 25cqh; pointer-events: none; }
+.hero h1 { font: 300 min(10.6cqw, 18.5cqh)/.92 var(--serif); letter-spacing: -.045em; margin-left: -.04em; }
+.hero h1 span { display: block; white-space: nowrap; }
+.hero-body { max-width: min(36ch, calc(100cqw - 101cqh - var(--gutter) - 12px)); pointer-events: auto; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 14px; }
+.hero-links .text-link:first-child:hover svg { transform: translateY(4px); }
+/* The table, continued past the drawing on wide screens */
+.hero::before { content: ''; position: absolute; inset: 77.78cqh 0 0; background: #8d9aa5; border-top: .78cqh solid #76838f; }
+.hero-art { position: absolute; right: 0; bottom: 0; height: 100cqh; width: 160cqh; }
+.hero-art svg { width: 100%; height: auto; }
+.hero-anno { z-index: 3; transition: background .3s, border-width .1s; }
+.hero-anno:hover, .hero-anno:focus-visible { background: rgb(255 255 255 / .14); border-width: 3px; }
+.hero-anno:nth-of-type(3) .anno-tag { left: auto; right: -1.5px; }
+.hero::after { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) { .hero-anno { animation: annotate .9s var(--ease) calc(.35s + var(--i) * .28s) backwards; } }
+@keyframes annotate { from { clip-path: inset(-40px 100% 100% -4px); } to { clip-path: inset(-40px -80px -40px -4px); } }
+
+@media (max-width: 1000px) {
+  .hero { height: auto; container-type: normal; background: var(--wall); }
+  .hero-text { position: relative; padding: 36px var(--gutter) 0; gap: 26px; }
+  .hero h1 { font-size: clamp(54px, 16.4vw, 142px); }
+  .hero::before { display: none; }
+  .hero-body { max-width: 40ch; }
+  .hero-art { position: relative; height: auto; width: 158%; margin-left: -57%; margin-top: -2vw; }
+  .hero-anno .anno-tag { font-size: 13px; padding: 6px 8px; }
+}

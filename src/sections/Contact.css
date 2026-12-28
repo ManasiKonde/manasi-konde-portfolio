@@ -1,0 +1,9 @@
+.contact { background: var(--mist); padding-bottom: 28px; }
+.contact .section-title { max-width: 15em; }
+.contact-body { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 6vw, 100px); margin-top: clamp(40px, 6vw, 96px); }
+.contact-body p { max-width: 36ch; }
+.contact-email { font: 400 clamp(21px, 3vw, 44px)/1.2 var(--serif); overflow-wrap: anywhere; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 18px; }
+.contact-foot { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space); padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+.contact-foot a { padding: 12px 0; }
+@media (max-width: 760px) { .contact-body { grid-template-columns: 1fr; } }

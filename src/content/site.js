@@ -1,0 +1,63 @@
+// Personal details, hero, about, experience and contact copy.
+
+export const site = {
+  name: 'Manasi Konde',
+  location: 'Pune, India',
+  email: 'manasi.konde22@mmit.edu.in',
+  github: 'https://github.com/ManasiKonde',
+  linkedin: 'https://www.linkedin.com/in/manasi-konde-661294246',
+};
+
+export const nav = [
+  { id: 'about', label: 'About' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'work', label: 'Work' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'toolkit', label: 'Toolkit' },
+  { id: 'beyond', label: 'Beyond the Code' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const hero = {
+  headline: ['I look closely,', 'then I build.'],
+  intro:
+    'I’m Manasi Konde, a Computer Engineering graduate in Pune. I have labelled and evaluated visual data for AI, and I make mobile and web applications.',
+};
+
+// Text wrapped in [square brackets|note-id] is underlined and tied to a margin note.
+export const about = {
+  statement:
+    'I’m a [Computer Engineering graduate|degree] who likes to make things: Android apps, a desktop game, a full marketplace. At Zensar I worked on the other side of AI, [annotating and evaluating|data] the visual data that models learn from. It taught me to be exact about what I see, and [to test|testing] what I think I know.',
+  notes: [
+    { id: 'degree', text: 'B.E. from MMIT Pune, Savitribai Phule Pune University, with a CGPA of 8.40. A diploma in the same field came first.' },
+    { id: 'data', text: 'Seven months of annotation, scene understanding and dataset evaluation, using SuperAnnotate and Humanloop.' },
+    { id: 'testing', text: 'I have a grounding in functional, integration, system and UI testing, and I’m still building on it.' },
+  ],
+};
+
+export const experience = {
+  role: 'Prompt Engineer',
+  company: 'Zensar Technologies, Pune',
+  period: 'May to December 2026',
+  // Words in [brackets|label] are drawn as annotated objects.
+  line: 'Before a model can [see|scene understanding], a [person|careful annotator] has to look, decide, and [look again|quality check].',
+  duties: [
+    { title: 'Annotation', text: 'Labelled images and video for computer vision workflows, following detailed guidelines and quality standards.' },
+    { title: 'Scene understanding', text: 'Analysed visual data to classify objects, actions and the context around them.' },
+    { title: 'Evaluation', text: 'Evaluated datasets and AI data, looking for errors and gaps before they reached training.' },
+    { title: 'Quality', text: 'Reviewed annotations for accuracy and for consistency from one item to the next.' },
+  ],
+  tools: 'SuperAnnotate and Humanloop',
+  note: 'Client and project details are confidential, so they are not described here.',
+};
+
+export const beyond = {
+  title: 'Beyond the Code',
+  lead: 'I’m a reader, through and through.',
+  text: 'Reading and careful work ask for the same thing: slow down, and notice what is actually on the page. Books found their way into my projects too. Bibliothek is a marketplace for buying, selling and renting second-hand ones.',
+};
+
+export const contact = {
+  title: 'If you’re building something that needs a careful eye, let’s talk.',
+  text: 'I’d be glad to hear about software, testing and AI data roles, or simply to compare notes.',
+};

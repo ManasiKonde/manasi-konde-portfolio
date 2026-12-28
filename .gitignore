@@ -1,0 +1,15 @@
+node_modules
+dist
+*.local
+.env*
+.vercel
+.DS_Store
+.vscode/*
+.idea
+*.log
+
+# Private or working material that must never be published
+*.pdf
+/concepts
+/retina app outputs
+/.claude

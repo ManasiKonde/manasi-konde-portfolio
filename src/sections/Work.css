@@ -1,0 +1,55 @@
+.work-title { padding: 0 var(--gutter) clamp(40px, 5vw, 72px); }
+.project { display: grid; padding: 0 var(--gutter) var(--space); }
+.project-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; }
+.project-head h3 { font: 300 clamp(54px, 10.4vw, 188px)/.88 var(--serif); letter-spacing: -.05em; margin-left: -.04em; text-wrap: balance; }
+.project-head p { display: flex; align-items: center; gap: 14px; color: var(--slate); }
+.project-story > * + * { margin-top: 18px; }
+.project-story .project-problem { font: 400 clamp(24px, 2.2vw, 34px)/1.32 var(--serif); text-wrap: pretty; }
+.project-story .project-credit { font: italic 400 18px/1.45 var(--serif); color: var(--slate); }
+.project-story b, .also b { font-weight: 600; }
+.project-parts li { border-top: 1px solid var(--line); padding: 4px 0 16px; transition: border-color .3s; }
+.project-parts li.is-active { border-color: var(--ink); }
+.project-parts button { width: 100%; min-height: 44px; font-weight: 600; }
+.project-parts p { font-size: 16px; line-height: 1.5; color: var(--slate); transition: color .3s; }
+.project-parts .is-active p { color: var(--ink); }
+
+/* Bibliothek: a full-width shelf */
+.project-wide { grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 6vw, 100px); }
+.project-wide { scroll-margin-top: 40px; }
+.project-wide .project-head, .project-wide .project-plate { grid-column: 1 / -1; }
+.project-wide .project-plate { margin: 0 calc(var(--gutter) * -1); }
+.project-wide figcaption { padding-left: var(--gutter); }
+.project-wide .project-parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-content: start; }
+
+/* Retinopathy: a dark reading room */
+.project-dark { background: var(--night); color: #e4e7ea; grid-template-columns: 7fr 5fr; gap: 36px clamp(32px, 5vw, 88px); padding-block: clamp(64px, 8vw, 128px); }
+.project-dark .project-head { grid-column: 1 / -1; }
+.project-dark .project-plate { grid-row: 2 / span 2; }
+.project-dark :is(.project-head p, .project-credit, figcaption, .project-parts p) { color: #aeb8c0; }
+.project-dark .project-parts li { border-color: #46525c; }
+.project-dark .project-parts li.is-active { border-color: #fff; }
+.project-dark .project-parts .is-active p { color: #fff; }
+
+/* Photographers Hub: tall plate hung to the right */
+.project-tall { grid-template-columns: 5fr 7fr; grid-template-rows: auto auto 1fr;  gap: 36px clamp(32px, 6vw, 100px); padding-top: var(--space); padding-right: 0; }
+.project-tall .project-head { grid-column: 1 / -1; padding-right: var(--gutter); }
+.project-tall .project-plate { grid-column: 2; grid-row: 2 / span 2; }
+
+.also { display: grid; grid-template-columns: 5fr 7fr; gap: 24px clamp(32px, 6vw, 100px); padding: 0 var(--gutter) var(--space); }
+.also h3 { font: 300 clamp(30px, 3vw, 44px)/1.05 var(--serif); }
+.also ul { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.also p { color: var(--slate); }
+
+@media (max-width: 900px) {
+  .project, .also { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .project > * { grid-column: 1 !important; grid-row: auto !important; }
+  .project-tall { padding-right: var(--gutter); }
+  .project-dark .project-plate { margin: 0 calc(var(--gutter) * -1); }
+  .project-dark figcaption { padding-left: var(--gutter); }
+  .project-parts { order: 1; }
+  .project-story { order: 2; }
+}
+@media (max-width: 560px) {
+  .project-wide .project-parts, .also ul { grid-template-columns: 1fr; }
+  .anno-tag { font-size: 13px; padding: 6px 8px; }
+}

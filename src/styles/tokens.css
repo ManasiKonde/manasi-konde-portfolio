@@ -1,0 +1,26 @@
+@font-face { font-family: Newsreader; src: url('/assets/fonts/newsreader-latin.woff2') format('woff2'); font-weight: 300 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Newsreader; src: url('/assets/fonts/newsreader-italic-latin.woff2') format('woff2'); font-weight: 300 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/assets/fonts/instrument-sans-latin.woff2') format('woff2'); font-weight: 400 600; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --paper: #f5f6f7;
+  --mist: #e6e9ec;
+  --silver: #c4cbd1;
+  --line: #aab3bb;
+  --steel: #3f5568;
+  --deep: #2c3b48;
+  --accent: #a33a2c;      /* red pencil: annotation boxes only */
+  --accent-lit: #dc6a56;  /* the same red on dark grounds */
+  --slate: #4d5a66;
+  --graphite: #2a3036;
+  --ink: #1c2126;
+  --night: #15181b;
+
+  --serif: Newsreader, Georgia, serif;
+  --sans: 'Instrument Sans', system-ui, sans-serif;
+
+  --gutter: clamp(20px, 5vw, 88px);
+  --space: clamp(80px, 11vw, 176px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

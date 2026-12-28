@@ -1,0 +1,15 @@
+.experience { background: var(--deep); color: #fff; }
+.experience-line { font: 300 clamp(36px, 6vw, 96px)/1.52 var(--serif); letter-spacing: -.025em; max-width: 17em; padding-top: 20px; }
+.experience-mark { position: relative; display: inline-block; white-space: nowrap; line-height: 1.02; padding: .1em .14em .06em; border: 1.5px solid var(--accent-lit); }
+.experience-mark .anno-tag { letter-spacing: 0; }
+.experience-body { display: grid; grid-template-columns: 5fr 7fr; gap: 48px clamp(32px, 6vw, 100px); margin-top: clamp(56px, 8vw, 120px); }
+.experience h2 { font: 300 clamp(36px, 3.8vw, 58px)/1.05 var(--serif); letter-spacing: -.02em; margin-bottom: 14px; }
+.experience-tools { margin-top: 18px; }
+.experience-note { font: italic 400 18px/1.45 var(--serif); margin-top: 18px; max-width: 34ch; color: #dde2e6; }
+.experience dl > div { display: grid; grid-template-columns: 2fr 5fr; gap: 6px 24px; border-top: 1px solid #8794a0; padding: 20px 0 26px; }
+.experience dt { font-weight: 600; }
+@media (max-width: 900px) { .experience-body { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .experience dl > div { grid-template-columns: 1fr; } .experience-line { line-height: 1.62; } }
+@media (max-width: 760px) { .experience-mark:first-of-type .anno-tag { left: auto; right: -1.5px; } }
+/* Scale with the screen on phones so the sentence, and its tags, always wrap the same way. */
+@media (max-width: 480px) { .experience-line { font-size: 8.6vw; line-height: 2.2; } .experience-mark .anno-tag { font-size: 12px; padding: 5px 7px; } }
