@@ -3,7 +3,7 @@
 export const site = {
   name: 'Manasi Konde',
   location: 'Pune, India',
-  email: 'manasi.konde22@mmit.edu.in',
+  email: 'manasi.194023@gmail.com',
   github: 'https://github.com/ManasiKonde',
   linkedin: 'https://www.linkedin.com/in/manasi-konde-661294246',
 };
