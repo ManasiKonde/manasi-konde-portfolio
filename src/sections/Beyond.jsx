@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { beyond } from '../content/site.js';
-import { books } from '../content/books.js';
+import { books, shelf } from '../content/books.js';
 import './Beyond.css';
 
 export function Beyond() {
@@ -35,6 +35,14 @@ export function Beyond() {
             </li>
           ))}
         </ul>
+      </div>
+      <div className="shelf">
+        <h3>Also on my shelf</h3>
+        <dl>
+          {shelf.map((group) => (
+            <div key={group.label}><dt>{group.label}</dt><dd>{group.titles.join(', ')}</dd></div>
+          ))}
+        </dl>
       </div>
     </section>
   );

@@ -19,6 +19,14 @@
 .pile li:nth-child(3) button { background: #39464f; }
 .pile li:nth-child(4) button { background: #96a3ae; color: var(--ink); }
 .pile button:hover, .pile button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1.5px; }
+
+/* The rest of the shelf: quiet running text, so the three books stay first */
+.shelf { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: 1px solid #46525c; padding-top: 28px; }
+.shelf h3 { font: 300 clamp(24px, 2vw, 30px)/1.2 var(--serif); }
+.shelf dl { display: grid; grid-template-columns: 2fr 1fr; gap: 28px clamp(28px, 4vw, 64px); margin: 0; }
+.shelf dt { font-weight: 600; margin-bottom: 8px; }
+.shelf dd { margin: 0; font: italic 400 18px/1.6 var(--serif); color: #c4cbd1; }
+@media (max-width: 700px) { .shelf dl { grid-template-columns: 1fr; } }
 @media (max-width: 900px) { .beyond { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) {
   .spread { grid-template-columns: 1fr; min-height: 0; margin: 0; }

@@ -24,3 +24,15 @@ export const books = [
     note: 'Shri Krishna’s lens on the Mahabharata.',
   },
 ];
+
+// A short list under the three books. Keep it selective so it stays easy to read.
+export const shelf = [
+  {
+    label: 'Thrillers and mysteries',
+    titles: ['A Good Girl’s Guide to Murder', 'The Silent Patient', 'Truly Devious', 'The Housemaid', 'Strange Houses', 'The Reappearance of Rachel Price', 'Rock Paper Scissors', 'The Naturals', 'Home Before Dark', 'Never Lie', 'The Only One Left'],
+  },
+  {
+    label: 'Fantasy and other worlds',
+    titles: ['Percy Jackson and the Olympians', 'The Cruel Prince', 'The Empyrean', 'Shatter Me', 'Powerless'],
+  },
+];
