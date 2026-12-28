@@ -52,8 +52,7 @@ export const projects = [
     problem: 'Freelance photographers need to be found, and clients need to know who is free on the day that matters.',
     summary: 'An app where photographers show their work and clients hire them, from first look to confirmed date.',
     stack: ['Kotlin', 'XML', 'Firebase', 'Room', 'Razorpay', 'UPI'],
-    // Contribution details can be added to this line.
-    credit: 'A collaborative project. The repository is hosted and maintained by shutterscripter.',
+    credit: 'A collaborative project. I worked on authentication, media uploads, real-time updates and profile management. The repository is hosted by shutterscripter.',
     repo: 'https://github.com/shutterscripter/Photographers-Hub',
     parts: [
       { label: 'Portfolios', text: 'Photographers upload recent work and build a profile. Clients browse and bookmark them.', box: [6, 8, 42, 31] },
