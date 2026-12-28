@@ -1,5 +1,7 @@
 # Manasi Konde: portfolio
 
+**Live site:** https://manasi-konde-portfolio.vercel.app
+
 A personal portfolio for Manasi Konde, a Computer Engineering graduate in Pune.
 
 ## Design concept
@@ -88,13 +90,11 @@ Copy an entry in `src/content/projects.js` and give it a new `id`. Set `layout` 
 
 The labels on the hero drawing are at the top of `src/sections/Hero.jsx`.
 
-## Deploy to Vercel
+## Deployment
 
-1. Push the project to GitHub.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Keep the detected Vite settings: build command `npm run build`, output folder `dist`.
-4. Deploy.
-5. In `index.html`, change `og:image` to the full address of your live site so link previews work, then push again.
+The site is live at https://manasi-konde-portfolio.vercel.app. Vercel is connected to this repository, so every push to `main` updates it automatically.
+
+If the address changes, update the canonical, `og:url` and `og:image` lines in `index.html`.
 
 ## Assets and attribution
 
