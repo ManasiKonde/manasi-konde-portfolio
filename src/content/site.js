@@ -10,11 +10,10 @@ export const site = {
 
 export const nav = [
   { id: 'about', label: 'About' },
-  { id: 'journey', label: 'Journey' },
-  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'toolkit', label: 'Toolkit' },
-  { id: 'beyond', label: 'Beyond the Code' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'reading', label: 'Reading' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -24,23 +23,23 @@ export const hero = {
     'I’m Manasi Konde, a Computer Engineering graduate in Pune. I have labelled and evaluated visual data for AI, and I make mobile and web applications.',
 };
 
-// Text wrapped in [square brackets|note-id] is underlined and tied to a margin note.
+// Text wrapped in [square brackets|note-id] is highlighted in the colour of that note.
 export const about = {
   statement:
     'I’m a [Computer Engineering graduate|degree] who likes to make things: Android apps, a desktop game, a full marketplace. At Zensar I worked on the other side of AI, [annotating and evaluating|data] the visual data that models learn from. It taught me to be exact about what I see, and [to test|testing] what I think I know.',
   notes: [
-    { id: 'degree', text: 'B.E. from MMIT Pune, Savitribai Phule Pune University, with a CGPA of 8.40. A diploma in the same field came first.' },
-    { id: 'data', text: 'Seven months of annotation, scene understanding and dataset evaluation, using SuperAnnotate and Humanloop.' },
-    { id: 'testing', text: 'I have a grounding in functional, integration, system and UI testing, and I’m still building on it.' },
+    { id: 'degree', title: 'Education', color: 'var(--sage)', text: 'B.E. from MMIT Pune, Savitribai Phule Pune University, with a CGPA of 8.40. A diploma in the same field came first.' },
+    { id: 'data', title: 'AI data', color: 'var(--lavender)', text: 'Seven months of annotation, scene understanding and dataset evaluation, using SuperAnnotate and Humanloop.' },
+    { id: 'testing', title: 'Testing', color: 'var(--coral)', text: 'I have a grounding in functional, integration, system and UI testing, and I’m still building on it.' },
   ],
 };
 
 export const experience = {
   role: 'Prompt Engineer',
-  company: 'Zensar Technologies, Pune',
+  company: 'Zensar',
+  place: 'Zensar Technologies, Pune',
   period: 'May to December 2026',
-  // Words in [brackets|label] are drawn as annotated objects.
-  line: 'Before a model can [see|scene understanding], a [person|careful annotator] has to look, decide, and [look again|quality check].',
+  line: 'Before a model can see, a person has to look, decide, and look again.',
   duties: [
     { title: 'Autonomous Vehicle', text: 'Annotated road scenes: vehicles, pedestrians, lane markings, traffic signs and the surroundings. Evaluated how the vehicle itself was driven, and flagged illegal, unsafe or aggressive driving.' },
     { title: 'Human Dense Egocentric', text: 'Analysed video and annotated human actions, activities and interactions in context. Flagged illegal, inappropriate and privacy-sensitive content, following project guidelines.' },
@@ -58,6 +57,6 @@ export const beyond = {
 };
 
 export const contact = {
-  title: 'If you’re building something that needs a careful eye, let’s talk.',
+  title: 'Need a careful eye? Let’s talk.',
   text: 'I’d be glad to hear about software, testing and AI data roles, or simply to compare notes.',
 };

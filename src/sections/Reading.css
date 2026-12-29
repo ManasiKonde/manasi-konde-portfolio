@@ -1,0 +1,32 @@
+.reading { background: var(--ink); color: var(--white); display: grid; grid-template-columns: 4fr 7fr; gap: 56px clamp(40px, 6vw, 100px); }
+.reading-text > div { margin-top: 26px; max-width: 32em; }
+.reading-lead { font-size: var(--text-l); font-weight: 600; margin-bottom: 10px; }
+
+/* An open book, lying on a pile of the others */
+.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(330px, 27vw, 440px); margin: 0 3%; background: var(--cream); color: var(--ink); }
+.page { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 2.8vw, 42px); }
+.page + .page { border-left: 2px solid #e0cc9d; }
+.page-label { font-weight: 600; }
+.page-original { font: 400 clamp(52px, 5.4vw, 84px)/1.15 var(--display); color: var(--cobalt); }
+.page h3 { font-size: clamp(28px, 3vw, 46px); margin-bottom: 6px; }
+.page-note { font-size: var(--text-l); line-height: 1.45; }
+.pile li:nth-child(odd) { margin-right: 2%; }
+.pile li:nth-child(even) { margin-left: 3%; }
+.pile button { width: 100%; min-height: 58px; padding: 8px 26px; border-left: 14px solid rgb(34 36 58 / .32); font: 400 23px/1.2 var(--display); color: var(--ink); background: var(--coral); transition: padding .25s var(--ease); }
+.pile li:nth-child(2) button { background: var(--lavender); }
+.pile li:nth-child(3) button { background: var(--sage); }
+.pile button:hover { padding-left: 38px; }
+.pile button[aria-pressed='true'] { text-decoration: underline; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+.pile button:focus-visible { outline-color: var(--white); outline-offset: -5px; outline-color: var(--ink); }
+
+/* The rest of the shelf: quiet running text, so the three books stay first */
+.shelf { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; border-top: 2px solid #5a5e86; padding-top: 28px; }
+.shelf h3 { font-size: var(--title-s); }
+.shelf dl { display: grid; grid-template-columns: 2fr 1fr; gap: 28px clamp(28px, 4vw, 64px); }
+.shelf dt { margin-bottom: 6px; }
+@media (max-width: 700px) { .shelf dl { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .reading { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .spread { grid-template-columns: 1fr; min-height: 0; margin: 0; }
+  .page + .page { border-left: 0; border-top: 2px solid #e0cc9d; }
+}

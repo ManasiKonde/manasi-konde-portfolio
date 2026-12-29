@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { places, toolkit } from '../content/toolkit.js';
-import './Toolkit.css';
+import { places, skills } from '../content/skills.js';
+import './Skills.css';
 
-const count = (place) => toolkit.flatMap((g) => g.items).filter((i) => i.used?.includes(place)).length;
+const count = (place) => skills.flatMap((g) => g.items).filter((i) => i.used?.includes(place)).length;
 
-export function Toolkit() {
-  const [pinned, setPinned] = useState(null);
+export function Skills() {
+  const [pinned, setPinned] = useState(places[0]);
   const [hovered, setHovered] = useState(null);
   const lit = hovered ?? pinned;
   const preview = (place) => ({
@@ -13,27 +13,27 @@ export function Toolkit() {
     onPointerLeave: () => setHovered(null),
   });
   return (
-    <section className="section toolkit" id="toolkit" aria-labelledby="toolkit-title">
-      <h2 id="toolkit-title" className="section-title">Technical toolkit</h2>
-      <div className="toolkit-filter">
-        <p id="toolkit-hint">Choose a place to see what I used there.</p>
-        <div role="group" aria-labelledby="toolkit-hint">
+    <section className="section skills" id="skills" aria-labelledby="skills-title">
+      <span id="toolkit" className="alias" />
+      <h2 id="skills-title" className="section-title">Skills</h2>
+      <div className="skills-filter">
+        <p id="skills-hint">Choose a project, job or course to see what I used there.</p>
+        <div role="group" aria-labelledby="skills-hint">
           {places.map((place) => (
             <button key={place} type="button" aria-pressed={pinned === place} className={lit === place ? 'lit' : ''} onClick={() => setPinned(pinned === place ? null : place)} {...preview(place)}>{place}</button>
           ))}
         </div>
         <p className="sr-only" aria-live="polite">{pinned && `${count(pinned)} skills highlighted for ${pinned}`}</p>
       </div>
-      <div className={`toolkit-index ${lit ? 'is-filtered' : ''}`}>
-        {toolkit.map(({ group, items }) => (
-          <div key={group} className="toolkit-group">
+      <div className="skills-index">
+        {skills.map(({ group, items }) => (
+          <div key={group} className="skills-group">
             <h3>{group}</h3>
             <ul>
               {items.map(({ name, used = [], note }) => (
                 <li key={name} className={used.includes(lit) ? 'lit' : ''}>
-                  <span>{name}</span>
-                  {note && <i>, {note}</i>}
-                  {used.map((place) => <i key={place} {...preview(place)}>, {place}</i>)}
+                  <span>{name}{note && `, ${note}`}</span>
+                  {used.length > 0 && <span className="sr-only">, used in {used.join(' and ')}</span>}
                 </li>
               ))}
             </ul>

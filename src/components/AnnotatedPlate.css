@@ -1,5 +1,0 @@
-.plate-frame { position: relative; }
-.plate-frame svg, .plate-frame img { width: 100%; height: auto; }
-.plate-hit { position: absolute; cursor: pointer; }
-.plate-box { border-width: 3px; pointer-events: none; transition: left .6s var(--ease), top .6s var(--ease), width .6s var(--ease), height .6s var(--ease); }
-.plate figcaption { font-size: 14px; color: var(--slate); padding-top: 10px; }

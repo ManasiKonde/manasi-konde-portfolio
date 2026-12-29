@@ -1,14 +1,14 @@
-// Selected work. `plate` names a drawing in src/illustrations.
-// Each part's `box` is [left, top, width, height] in % of that drawing.
-// To use one real screenshot instead, set `image: { src, alt, width, height }`.
-// To show one screenshot per part, give every part a `shot` (see retinopathy).
+// Featured projects. `demo` names an animated recreation in src/demos.
+// A project whose parts each have a `shot` shows those real screenshots instead.
+// `color` is the project's own colour everywhere on the site.
 export const projects = [
   {
     id: 'bibliothek',
     title: 'Bibliothek',
     kind: 'Mobile marketplace, 2026',
-    layout: 'wide',
-    plate: 'bookshelf',
+    color: 'var(--bibliothek)',
+    demo: 'bibliothek',
+    caption: 'Recreated from the app’s own screens, with sample listings.',
     logo: { src: '/assets/images/projects/bibliothek-logo.webp', alt: 'Bibliothek logo' },
     problem: 'Buying a used book online often means hoping it is in the condition the seller claims.',
     summary: 'Bibliothek lets readers buy, sell and rent second-hand books, with real photos and honest condition notes on every listing.',
@@ -16,19 +16,19 @@ export const projects = [
     credit: 'Designed and developed by me, with an onboarding screen contributed by a collaborator.',
     repo: 'https://github.com/ManasiKonde/bibliothek',
     parts: [
-      { label: 'Listings', text: 'Sellers add photos, price, condition and damage flags. Buyers search, filter by condition and sort by price.', box: [11.2, 13, 9.6, 75.5] },
-      { label: 'Rentals', text: 'A fee and a security deposit, with extensions, photographed returns, late and damage fees, and deposit refunds.', box: [26.2, 6, 11.4, 82.5] },
-      { label: 'Messages', text: 'Buyers and sellers talk in a separate conversation for each book, with unread counts and an inbox.', box: [43.6, 20, 8.6, 68.5] },
-      { label: 'Payments', text: 'Supabase Edge Functions create and verify each Razorpay payment on the server, not on the phone.', box: [59.4, 9.4, 11.4, 79] },
-      { label: 'Data rules', text: 'A PostgreSQL schema with Row Level Security, so access is decided in the database itself.', box: [77, 16.5, 10, 72] },
+      { label: 'Listings', text: 'Sellers add photos, price, condition and damage flags. Buyers search, filter by condition and sort by price.' },
+      { label: 'Rentals', text: 'A fee and a security deposit, with extensions, photographed returns, late and damage fees, and deposit refunds.' },
+      { label: 'Messages', text: 'Buyers and sellers talk in a separate conversation for each book, with unread counts and an inbox.' },
+      { label: 'Payments', text: 'Supabase Edge Functions create and verify each Razorpay payment on the server, not on the phone.' },
+      { label: 'Data rules', text: 'A PostgreSQL schema with Row Level Security, so access is decided in the database itself.' },
     ],
   },
   {
     id: 'retinopathy',
     title: 'Diabetic Retinopathy Detection',
     kind: 'Android application, 2025',
-    layout: 'dark',
-    shotsCaption: 'Screens from the working app. The map above the clinic list is cropped.',
+    color: 'var(--retinopathy)',
+    caption: 'Real screens from the working app. The map above the clinic list is cropped.',
     problem: 'Diabetic retinopathy can damage sight before a person notices anything wrong, so early screening matters.',
     summary: 'A retina analysis app that brings together an image classification model, a symptom questionnaire and a way to find a specialist.',
     stack: ['Java', 'XML', 'Firebase Auth', 'Realtime Database', 'TensorFlow Lite', 'Gemini'],
@@ -46,8 +46,9 @@ export const projects = [
     id: 'photographers-hub',
     title: 'Photographers Hub',
     kind: 'Android application, 2022',
-    layout: 'tall',
-    plate: 'studio',
+    color: 'var(--photographers-hub)',
+    demo: 'photographers-hub',
+    caption: 'Recreated from the app’s own screens, with sample details.',
     logo: { src: '/assets/images/projects/photographers-hub-logo.webp', alt: 'Photographers Hub logo' },
     problem: 'Freelance photographers need to be found, and clients need to know who is free on the day that matters.',
     summary: 'An app where photographers show their work and clients hire them, from first look to confirmed date.',
@@ -55,10 +56,10 @@ export const projects = [
     credit: 'A collaborative project. I worked on authentication, media uploads, real-time updates and profile management. The repository is hosted by shutterscripter.',
     repo: 'https://github.com/shutterscripter/Photographers-Hub',
     parts: [
-      { label: 'Portfolios', text: 'Photographers upload recent work and build a profile. Clients browse and bookmark them.', box: [6, 8, 42, 31] },
-      { label: 'Availability', text: 'A client requests a date, and the photographer confirms whether they are free.', box: [68, 9, 25, 22] },
-      { label: 'Chat', text: 'Both sides can settle the details inside the app, in real time.', box: [66, 63, 12, 17.5] },
-      { label: 'Payment', text: 'Confirmed dates can be paid for through the app’s payment flow.', box: [79, 71, 15, 9.5] },
+      { label: 'Portfolios', text: 'Photographers upload recent work and build a profile. Clients browse and bookmark them.' },
+      { label: 'Availability', text: 'A client requests a date, and the photographer confirms whether they are free.' },
+      { label: 'Chat', text: 'Both sides can settle the details inside the app, in real time.' },
+      { label: 'Payment', text: 'Confirmed dates can be paid for through the app’s payment flow.' },
     ],
   },
 ];

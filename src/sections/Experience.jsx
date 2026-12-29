@@ -1,29 +1,38 @@
 import { experience } from '../content/site.js';
-import { parseMarks } from '../components/parseMarks.js';
+import { journey } from '../content/journey.js';
 import './Experience.css';
 
 export function Experience() {
   return (
-    <section className="section experience dark" id="experience" aria-labelledby="experience-title">
-      <p className="experience-line">
-        {parseMarks(experience.line).map((part) => (part.key
-          ? <span key={part.key} className="experience-mark">{part.text}<span className="anno-tag" aria-hidden="true">{part.key}</span></span>
-          : part.text))}
-      </p>
-      <div className="experience-body">
-        <div>
-          <h2 id="experience-title">{experience.role}</h2>
-          <p>{experience.company}</p>
-          <p>{experience.period}</p>
-          <p className="experience-tools">Working in {experience.tools}.</p>
-          <p className="experience-note">{experience.note}</p>
-        </div>
-        <dl>
-          {experience.duties.map((duty) => (
-            <div key={duty.title}><dt>{duty.title}</dt><dd>{duty.text}</dd></div>
-          ))}
-        </dl>
-      </div>
+    <section className="section experience" id="experience" aria-labelledby="experience-title">
+      <span id="journey" className="alias" />
+      <h2 id="experience-title" className="section-title">Experience</h2>
+      <ol>
+        {journey.map((step, i) => (
+          <li key={step.id} className="step" style={{ '--i': i }}>
+            <p className="step-when">{step.when}</p>
+            <div>
+              <h3>{step.title}</h3>
+              <p className="step-place">{step.place}</p>
+              <p>{step.text}</p>
+            </div>
+          </li>
+        ))}
+        <li className="step step-now" style={{ '--i': journey.length }}>
+          <p className="step-when">{experience.period}</p>
+          <div>
+            <h3>{experience.company}</h3>
+            <p className="step-place">{experience.role} at {experience.place}</p>
+            <p>Working in {experience.tools}. {experience.note}</p>
+            <dl>
+              {experience.duties.map((duty) => (
+                <div key={duty.title}><dt>{duty.title}</dt><dd>{duty.text}</dd></div>
+              ))}
+            </dl>
+            <p className="step-line">{experience.line}</p>
+          </div>
+        </li>
+      </ol>
     </section>
   );
 }

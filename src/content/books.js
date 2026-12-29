@@ -1,11 +1,12 @@
 // The books in Beyond the Code. `label` is the annotation shown on the page.
-// An entry with title: null is shown as a clearly marked placeholder.
+// `original` is an optional title in Marathi. New letters need adding to the font: see ASSETS.md.
 // Add or delete entries freely.
 export const books = [
   {
     id: 'mrutyunjay',
     label: 'Made me a reader, and I still return to it',
     title: 'Mrutyunjay',
+    original: 'मृत्युंजय',
     author: 'Shivaji Sawant',
     note: 'It’s the Mahabharata, but through the lens of Karna. Raw, real, relatable.',
   },
@@ -20,6 +21,7 @@ export const books = [
     id: 'yugandhar',
     label: 'The one I recommend most',
     title: 'Yugandhar',
+    original: 'युगंधर',
     author: 'Shivaji Sawant',
     note: 'Shri Krishna’s lens on the Mahabharata.',
   },

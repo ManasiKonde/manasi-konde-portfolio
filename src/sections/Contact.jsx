@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Copy } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { contact, site } from '../content/site.js';
+import { ButtonLink } from '../components/ButtonLink.jsx';
 import './Contact.css';
 
 export function Contact() {
@@ -17,19 +18,15 @@ export function Contact() {
   return (
     <footer className="section contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" className="section-title">{contact.title}</h2>
-      <div className="contact-body">
-        <p>{contact.text}</p>
-        <div>
-          <a className="contact-email" href={`mailto:${site.email}`}>{site.email}</a>
-          <div className="contact-links">
-            <button type="button" className="text-link" onClick={copy}>
-              {status === 'Copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-              <span aria-live="polite">{status || 'Copy email'}</span>
-            </button>
-            <a className="text-link" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={18} aria-hidden="true" /></a>
-            <a className="text-link" href={site.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={18} aria-hidden="true" /></a>
-          </div>
-        </div>
+      <p className="contact-text">{contact.text}</p>
+      <div className="btn-row">
+        <ButtonLink href={`mailto:${site.email}`} kind="solid">{site.email}</ButtonLink>
+        <button type="button" className="btn contact-copy" onClick={copy}>
+          {status === 'Copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+          <span aria-live="polite">{status || 'Copy email'}</span>
+        </button>
+        <ButtonLink href={site.linkedin}>LinkedIn</ButtonLink>
+        <ButtonLink href={site.github}>GitHub</ButtonLink>
       </div>
       <div className="contact-foot"><span>{site.name}, {site.location}</span><a href="#top">Back to top</a></div>
     </footer>

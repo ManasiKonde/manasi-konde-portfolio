@@ -1,35 +1,35 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; }
 #root { overflow-x: clip; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 var(--text-m)/1.55 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1; text-wrap: balance; }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: inherit; cursor: pointer; }
-a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 1px; }
-:focus-visible { outline: 2px solid var(--steel); outline-offset: 4px; }
-.dark :focus-visible { outline-color: #fff; }
+a { color: inherit; }
+dt { font-weight: 600; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-.section { padding: var(--space) var(--gutter); }
-.section-title { font: 300 clamp(40px, 5.6vw, 84px)/1 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
-.skip { position: fixed; left: 16px; top: -80px; z-index: 50; background: var(--ink); color: #fff; padding: 12px 18px; }
+.section { position: relative; padding: var(--space) var(--gutter); }
+.section-title { font-size: var(--title-l); }
+.alias { position: absolute; top: 0; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 50; background: var(--ink); color: var(--white); padding: 12px 18px; }
 .skip:focus { top: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The annotation box: the one device the whole site shares. */
-.anno { position: absolute; border: 1.5px solid var(--accent); }
-.anno-tag { position: absolute; left: -1.5px; bottom: 100%; background: var(--accent); color: #fff; font: 500 14px/1 var(--sans); padding: 7px 10px; white-space: nowrap; }
-.dark .anno { border-color: var(--accent-lit); }
-.dark .anno-tag { background: var(--accent-lit); color: var(--night); }
-.anno-tag.below { bottom: auto; top: 100%; }
+/* Buttons: solid for the main action, outlined for the rest. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 8px 22px; border: 2px solid var(--ink); border-radius: 4px; font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color .15s, color .15s, transform .1s; }
+.btn:hover { background: var(--ink); color: var(--white); }
+.btn:active { transform: translateY(2px); }
+.btn-solid { background: var(--ink); color: var(--white); }
+.btn-solid:hover { background: var(--white); color: var(--ink); }
+.btn-main { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+.btn-main:hover { background: var(--cobalt-deep); border-color: var(--cobalt-deep); color: #fff; }
+.btn:focus-visible { outline-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.text-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; }
-.text-link svg { transition: transform .3s var(--ease); }
-.text-link:hover svg { transform: translate(3px, -3px); }
-
-/* Print grain over drawings */
-.grain { position: relative; }
-.grain::after { content: ''; position: absolute; inset: 0; background: url('/assets/images/backgrounds/grain.png'); background-size: 180px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; }
+mark { color: inherit; background: var(--c); padding: .02em .18em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

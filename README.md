@@ -6,15 +6,15 @@ A personal portfolio for Manasi Konde, a Computer Engineering graduate in Pune.
 
 ## Design concept
 
-**The Annotated Page.** Manasi has worked on labelling and evaluating images, so the site is designed as a publication that has been closely read. One device, a thin box with a label, appears throughout: around the objects in the hero drawing, on the journey timeline, on each project illustration and in the navigation. Manasi is also a reader through and through, so Beyond the Code is an open book resting on a pile of others.
+A colourful editorial portfolio. Manasi has worked on labelling and evaluating images, so labels and highlights do the pointing: boxes name the objects in the hero drawing, and marked words in About match the notes beside them. Each featured project owns one colour, used wherever it appears.
 
-- **Type:** Newsreader for reading and headlines, Instrument Sans for the interface.
-- **Colour:** mist, silver, steel, graphite, and one pencil red kept for annotation boxes. All values are in `src/styles/tokens.css`.
-- **Motion:** used only to point at things, never as decoration. It is switched off when a visitor prefers reduced motion.
+- **Type:** Rozha One for headings and Marathi book titles, Instrument Sans for everything else.
+- **Colour:** cobalt, coral, lavender, sage, cream, ink and a neutral white. All values are in `src/styles/tokens.css`. Coral, lavender and sage are backgrounds for ink text. They are too pale to be text themselves.
+- **Motion:** two short product demos show how the apps work. They load only when scrolled to, can be stopped, and stay still when a visitor prefers reduced motion.
 
 ## Technology
 
-React, Vite, plain CSS and Lucide icons. There is no animation library, backend or tracking.
+React, Vite, plain CSS and Lucide icons. The product demos use a few files from [Stageshow](src/stageshow/LICENSE) (MIT), copied into `src/stageshow/`. There is no backend or tracking.
 
 ## Run it
 
@@ -43,7 +43,9 @@ index.html            Page title, SEO and social metadata
 public/assets/        Fonts, icons, images and ASSETS.md (sources and licences)
 src/content/          All the words and data. Start here to edit.
 src/sections/         One component and one stylesheet per section
-src/components/       Shared pieces: header, annotated plate
+src/components/       Shared pieces: header, buttons, screenshots, demo frame
+src/demos/            Animated recreations of the project apps
+src/stageshow/        The parts of Stageshow the demos use, unchanged
 src/illustrations/    Original SVG drawings
 src/hooks/            Active-section tracking
 src/styles/           Design tokens and base styles
@@ -54,39 +56,39 @@ src/styles/           Design tokens and base styles
 | To change | Edit |
 |---|---|
 | Name, email, links, hero, about, experience, contact | `src/content/site.js` |
-| Timeline | `src/content/journey.js` |
+| Steps before Zensar | `src/content/journey.js` |
 | Projects | `src/content/projects.js` |
-| Skills | `src/content/toolkit.js` |
+| Skills | `src/content/skills.js` |
 | Books in Beyond the Code | `src/content/books.js` |
 | Page title and search description | `index.html` |
 
-In `site.js`, text in square brackets such as `[to test|testing]` is highlighted. The word after the bar is the matching note or label.
+In `site.js`, text in square brackets such as `[to test|testing]` is highlighted. The word after the bar is the `id` of the matching note, which sets the colour.
 
 ## Add your books
 
-Fill in an entry in `src/content/books.js`. Its page stays marked as a placeholder until it has a title.
+Add an entry to `src/content/books.js`.
 
 ```js
 { id: 'return', label: 'The one I return to', title: 'Book title', author: 'Author', note: 'A sentence or two in your own words.' },
 ```
 
-You can change the labels, and add or delete entries.
+An optional `original` shows the title in Marathi. The font file holds only the letters of the current titles, so see `ASSETS.md` before adding another.
 
 ## Add or replace images
 
-**Project screenshots.** Put the file in `public/assets/images/projects/` and add this to the project. It replaces the drawing:
+**Project screenshots.** Put the file in `public/assets/images/projects/` and add this to the project in place of `demo`:
 
 ```js
 image: { src: '/assets/images/projects/bibliothek-home.webp', alt: 'Bibliothek home screen', width: 1600, height: 900 },
 ```
 
-To show one screenshot per feature, give every entry in `parts` a `shot` instead of a `box`, as the retinopathy project does.
+To show one screenshot per feature, give every entry in `parts` a `shot`, as the retinopathy project does.
 
 Record new files in `public/assets/ASSETS.md`.
 
 ## Add a project
 
-Copy an entry in `src/content/projects.js` and give it a new `id`. Set `layout` to `wide`, `dark` or `tall`. Give it either an `image` or a `plate`, which is a drawing listed in `src/illustrations/index.js`. Each part's `box` is its left, top, width and height as percentages of the drawing.
+Copy an entry in `src/content/projects.js`, then give it a new `id` and `color`. Give it an `image`, a `shot` for every part, or a `demo`. A demo is a component in `src/demos/` that is listed in `src/components/ProductDemo.jsx`.
 
 The labels on the hero drawing are at the top of `src/sections/Hero.jsx`.
 
