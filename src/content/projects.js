@@ -1,15 +1,18 @@
 // Featured projects. A project whose parts each have a `shot` shows them as a tour of real screens.
 // `demo` names an animated recreation in src/demos, for a project without screenshots.
 // `color` is the project's own colour everywhere on the site.
+// `layout: 'wide'` runs the screens across the whole page.
 export const projects = [
   {
     id: 'bibliothek',
     title: 'Bibliothek',
     kind: 'Mobile marketplace, 2026',
     color: 'var(--bibliothek)',
+    layout: 'wide',
     caption: 'Real screens from the working app.',
     logo: { src: '/assets/images/projects/bibliothek-logo.webp', alt: 'Bibliothek logo' },
     problem: 'Buying a used book online often means hoping it is in the condition the seller claims.',
+    solution: 'Every listing shows the actual copy, its condition and any damage. Nothing is sold until the seller accepts a request, and buyer and seller can talk it over first.',
     summary: 'Bibliothek lets readers buy, sell and rent second-hand books, with real photos and honest condition notes on every listing.',
     stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
     detail: 'The database checks every change. Row level security decides who can see or edit each record, so the app itself never has to be trusted.',
@@ -32,6 +35,7 @@ export const projects = [
     color: 'var(--retinopathy)',
     caption: 'Real screens from the working app. The map above the clinic list is cropped.',
     problem: 'Diabetic retinopathy can damage sight before a person notices anything wrong, so early screening matters.',
+    solution: 'One app takes a retinal image and five answers about symptoms, then helps a person find an eye clinic nearby.',
     summary: 'A retina analysis app that brings together an image classification model, a symptom questionnaire and a way to find a specialist.',
     stack: ['Java', 'XML', 'Firebase Auth', 'Realtime Database', 'TensorFlow Lite', 'Gemini'],
     credit: 'A team project. My part was training the CNN and building XML interfaces.',
@@ -53,6 +57,7 @@ export const projects = [
     caption: 'Recreated from the app’s own screens, with sample details.',
     logo: { src: '/assets/images/projects/photographers-hub-logo.webp', alt: 'Photographers Hub logo' },
     problem: 'Freelance photographers need to be found, and clients need to know who is free on the day that matters.',
+    solution: 'Clients browse portfolios, ask for a date and settle the details in a chat, all in one place.',
     summary: 'An app where photographers show their work and clients hire them, from first look to confirmed date.',
     stack: ['Kotlin', 'XML', 'Firebase', 'Room', 'Razorpay', 'UPI'],
     credit: 'A collaborative project. I worked on authentication, media uploads, real-time updates and profile management. The repository is hosted by shutterscripter.',

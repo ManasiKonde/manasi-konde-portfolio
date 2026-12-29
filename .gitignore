@@ -10,6 +10,8 @@ dist
 
 # Private or working material that must never be published
 *.pdf
+# The website copy of the resume has no phone number, so it can be public.
+!/public/assets/resume/Manasi_Konde_Resume.pdf
 /concepts
 /retina app outputs
 /bibliothek app outputs

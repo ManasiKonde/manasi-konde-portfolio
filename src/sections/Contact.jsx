@@ -1,34 +1,50 @@
-import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUp, ArrowUpRight, Check, Copy, MapPin } from 'lucide-react';
 import { contact, site } from '../content/site.js';
 import { ButtonLink } from '../components/ButtonLink.jsx';
 import './Contact.css';
 
 export function Contact() {
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState(''); // '', 'copied' or 'failed'
+  const timer = useRef(0);
+  const address = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
-      setStatus('Copied');
+      setStatus('copied');
     } catch {
-      setStatus('Select the address to copy it');
+      getSelection().selectAllChildren(address.current); // ready for the visitor to copy
+      setStatus('failed');
     }
-    setTimeout(() => setStatus(''), 2500);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setStatus(''), 4000);
   };
+
   return (
     <footer className="section contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title" className="section-title">{contact.title}</h2>
       <p className="contact-text">{contact.text}</p>
-      <div className="btn-row">
-        <ButtonLink href={`mailto:${site.email}`} kind="solid">{site.email}</ButtonLink>
-        <button type="button" className="btn contact-copy" onClick={copy}>
-          {status === 'Copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-          <span aria-live="polite">{status || 'Copy email'}</span>
+      {/* The email sits in a label box, like the objects in the drawing. Copying changes the label. */}
+      <div className={`contact-box ${status && `is-${status}`}`}>
+        <p className="contact-tag" role="status">
+          {status === 'copied' && <><Check size={18} aria-hidden="true" />Email copied</>}
+          {status === 'failed' && 'Selected. Copy it from here'}
+          {!status && <span aria-hidden="true">Email</span>}
+        </p>
+        <a ref={address} href={`mailto:${site.email}`}>{site.email}</a>
+        <button type="button" className="btn btn-solid" onClick={copy}>
+          {status === 'copied' ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}Copy email
         </button>
-        <ButtonLink href={site.linkedin}>LinkedIn</ButtonLink>
-        <ButtonLink href={site.github}>GitHub</ButtonLink>
       </div>
-      <div className="contact-foot"><span>{site.name}, {site.location}</span><a href="#top">Back to top</a></div>
+      <ul className="contact-links">
+        <li><a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={22} aria-hidden="true" /></a></li>
+        <li><a href={site.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={22} aria-hidden="true" /></a></li>
+        <li><ButtonLink href={site.resume.href} download={site.resume.name}>Download resume</ButtonLink></li>
+        <li className="contact-place"><MapPin size={20} aria-hidden="true" />{site.location}</li>
+      </ul>
+      <div className="contact-foot"><span>{site.name}</span><a href="#top">Back to top<ArrowUp size={18} aria-hidden="true" /></a></div>
     </footer>
   );
 }

@@ -6,10 +6,11 @@ A personal portfolio for Manasi Konde, a Computer Engineering graduate in Pune.
 
 ## Design concept
 
-A colourful editorial portfolio. Manasi has worked on labelling and evaluating images, so labels and highlights do the pointing: boxes name the objects in the hero drawing, and marked words in About match the notes beside them. Each featured project owns one colour, used wherever it appears.
+A colourful editorial portfolio. Manasi has worked on labelling and evaluating images, so labels and highlights do the pointing: boxes name the objects in the hero drawing, and marked words in About match the notes beside them. Each featured project owns one colour and one tone-on-tone drawing, used wherever it appears.
 
 - **Type:** Rozha One for headings and Marathi book titles, Instrument Sans for everything else.
-- **Colour:** cobalt, coral, lavender, sage, cream, ink and a neutral white. All values are in `src/styles/tokens.css`. Coral, lavender and sage are backgrounds for ink text. They are too pale to be text themselves.
+- **Colour:** coral for making and work, lavender for looking and learning, sage for foundations, navy ink for text and dark sections, cream for paper. All values are in `src/styles/tokens.css`. Coral, lavender and sage are backgrounds for ink text. They are too pale to be text on paper.
+- **Layout:** no two projects share a composition. The timeline in Experience is drawn to scale.
 - **Motion:** screenshots slide when a visitor swipes or chooses one. One short demo shows how Photographers Hub works; it loads only when scrolled to, can be stopped, and stays still when a visitor prefers reduced motion.
 
 ## Technology
@@ -40,7 +41,7 @@ The finished site is written to `dist/`.
 
 ```
 index.html            Page title, SEO and social metadata
-public/assets/        Fonts, icons, images and ASSETS.md (sources and licences)
+public/assets/        Fonts, icons, images, resume and ASSETS.md (sources and licences)
 src/content/          All the words and data. Start here to edit.
 src/sections/         One component and one stylesheet per section
 src/components/       Shared pieces: header, buttons, screenshots, demo frame
@@ -56,7 +57,8 @@ src/styles/           Design tokens and base styles
 | To change | Edit |
 |---|---|
 | Name, email, links, hero, about, experience, contact | `src/content/site.js` |
-| Steps before Zensar | `src/content/journey.js` |
+| Education, training and the timeline | `src/content/journey.js` |
+| Resume | Replace `public/assets/resume/Manasi_Konde_Resume.pdf`. This copy is public, so leave the phone number out |
 | Projects | `src/content/projects.js` |
 | Skills | `src/content/skills.js` |
 | Books in Beyond the Code | `src/content/books.js` |
@@ -88,7 +90,7 @@ Record new files in `public/assets/ASSETS.md`.
 
 ## Add a project
 
-Copy an entry in `src/content/projects.js`, then give it a new `id` and `color`. Give it an `image`, a `shot` for every part, or a `demo`. A demo is a component in `src/demos/` that is listed in `src/components/ProductDemo.jsx`.
+Copy an entry in `src/content/projects.js`, then give it a new `id` and `color`. Give it an `image`, a `shot` for every part, or a `demo`. Add `layout: 'wide'` to run the screens across the page, and a drawing for it in `src/illustrations/Backdrop.jsx`. A demo is a component in `src/demos/` that is listed in `src/components/ProductDemo.jsx`.
 
 The labels on the hero drawing are at the top of `src/sections/Hero.jsx`.
 

@@ -6,15 +6,26 @@
 :root {
   color-scheme: light;
 
-  /* Palette. Coral, lavender and sage are grounds and marks for ink text.
-     They are too pale to be text themselves. */
-  --cobalt: #3157d5;
-  --cobalt-deep: #2646b4;
+  /* Palette. Each colour has a job:
+     coral     making and doing: the main button, Bibliothek, work, contact
+     lavender  looking and learning: AI data, the retina app, training, reading
+     sage      foundations: education, Photographers Hub
+     ink       navy for text, dark sections and the solid buttons
+     cream     paper
+     Coral, lavender and sage are grounds for ink text. They are too pale to be text
+     themselves. The -deep shades are for tone-on-tone drawings; plum is accent text on paper. */
   --coral: #f07862;
+  --coral-deep: #df6049;
+  --coral-pale: #f9b9a6;
   --lavender: #b8a5ef;
+  --lavender-deep: #a18be2;
   --sage: #a7c99a;
+  --sage-deep: #8fb681;
+  --plum: #4b378f;
   --cream: #fff3d8;
+  --cream-deep: #f5e1b8;
   --ink: #22243a;
+  --ink-soft: #353856;
   --white: #f7f4ef;
 
   /* One colour per project, used wherever that project appears. */

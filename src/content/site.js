@@ -6,12 +6,14 @@ export const site = {
   email: 'manasi.194023@gmail.com',
   github: 'https://github.com/ManasiKonde',
   linkedin: 'https://www.linkedin.com/in/manasi-konde-661294246',
+  // The public copy. It leaves out the phone number.
+  resume: { href: '/assets/resume/Manasi_Konde_Resume.pdf', name: 'Manasi_Konde_Resume.pdf' },
 };
 
 export const nav = [
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Skills' },
   { id: 'reading', label: 'Reading' },
   { id: 'contact', label: 'Contact' },
@@ -20,7 +22,7 @@ export const nav = [
 export const hero = {
   headline: ['I look closely,', 'then I build.'],
   intro:
-    'I’m Manasi Konde, a Computer Engineering graduate in Pune. I have labelled and evaluated visual data for AI, and I make mobile and web applications.',
+    'I’m Manasi Konde, a Computer Engineering graduate in Pune. I develop mobile and web apps, have annotated and quality-checked data for AI and computer vision, and know the fundamentals of software testing.',
 };
 
 // Text wrapped in [square brackets|note-id] is highlighted in the colour of that note.
@@ -58,5 +60,5 @@ export const beyond = {
 
 export const contact = {
   title: 'Need a careful eye? Let’s talk.',
-  text: 'I’d be glad to hear about software, testing and AI data roles, or simply to compare notes.',
+  text: 'I’d be glad to hear about software, testing and AI data roles, or simply to compare notes on a good book.',
 };

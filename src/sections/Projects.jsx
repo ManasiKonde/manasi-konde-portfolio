@@ -1,5 +1,6 @@
 import { ArrowDown } from 'lucide-react';
 import { alsoMade, projects } from '../content/projects.js';
+import { Backdrop } from '../illustrations/index.js';
 import { ButtonLink } from '../components/ButtonLink.jsx';
 import { ScreenTour } from '../components/ScreenTour.jsx';
 import { ProductDemo } from '../components/ProductDemo.jsx';
@@ -8,7 +9,7 @@ import './Projects.css';
 function Project({ project }) {
   const screens = project.parts.every((part) => part.shot);
   return (
-    <article className={`project ${screens ? 'has-screens' : ''}`} id={project.id} style={{ '--c': project.color }} aria-labelledby={`${project.id}-title`}>
+    <article className={`project ${project.layout === 'wide' ? 'is-wide' : ''} ${screens ? 'has-screens' : ''}`} id={project.id} style={{ '--c': project.color }} aria-labelledby={`${project.id}-title`}>
       <header>
         <h3 id={`${project.id}-title`}>{project.title}</h3>
         <p>
@@ -16,21 +17,26 @@ function Project({ project }) {
           {project.kind}
         </p>
       </header>
-      <div className="project-story">
+      <div className="project-lead">
         <p className="project-summary">{project.summary}</p>
-        <dl>
-          <div><dt>Problem</dt><dd>{project.problem}</dd></div>
-          <div><dt>What I did</dt><dd>{project.credit}</dd></div>
-          {project.detail && <div><dt>Under the hood</dt><dd>{project.detail}</dd></div>}
-          <div><dt>Built with</dt><dd>{project.stack.join(', ')}</dd></div>
-        </dl>
         <ButtonLink href={project.repo} kind="solid">Code on GitHub<span className="sr-only">: {project.title}</span></ButtonLink>
-        <p className="project-note">{project.caption} {project.status}</p>
       </div>
       <div className="project-show">
-        {screens && <ScreenTour title={project.title} parts={project.parts} />}
+        {!screens && <Backdrop name={project.id} />}
+        {screens && <ScreenTour title={project.title} parts={project.parts} backdrop={<Backdrop name={project.id} />} />}
         {project.demo && <ProductDemo name={project.demo} />}
         {project.image && <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="lazy" />}
+      </div>
+      <div className="project-facts">
+        <dl>
+          <div><dt>Problem</dt><dd>{project.problem}</dd></div>
+          <div><dt>Solution</dt><dd>{project.solution}</dd></div>
+          <div><dt>What I did</dt><dd>{project.credit}</dd></div>
+          {project.detail && <div><dt>Under the hood</dt><dd>{project.detail}</dd></div>}
+        </dl>
+        <h4 id={`${project.id}-stack`} className="sr-only">Built with</h4>
+        <ul className="project-stack" aria-labelledby={`${project.id}-stack`}>{project.stack.map((name) => <li key={name}>{name}</li>)}</ul>
+        <p className="project-note">{project.caption} {project.status}</p>
       </div>
       {!screens && (
         <ul className="project-parts" aria-label={`Parts of ${project.title}`}>

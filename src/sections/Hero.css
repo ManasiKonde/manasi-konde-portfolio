@@ -1,32 +1,50 @@
 .hero { position: relative; overflow: hidden; container-type: size; height: clamp(580px, calc(100svh - var(--header)), 60vw); background: var(--cream); }
 /* The table, continued past the drawing */
-.hero::before { content: ''; position: absolute; inset: 77.78cqh 0 0; background: var(--cobalt); border-top: .78cqh solid var(--cobalt-deep); }
+.hero::before { content: ''; position: absolute; inset: 77.78cqh 0 0; background: var(--ink); border-top: .78cqh solid var(--ink-soft); }
 .hero-text { position: relative; z-index: 2; padding: 4.6cqh var(--gutter) 0; pointer-events: none; }
 .hero h1 { font-size: min(8.9cqw, 16cqh); line-height: .96; letter-spacing: -.012em; }
 .hero h1 span { display: block; white-space: nowrap; }
-.hero p { max-width: min(26em, calc(100cqw - 101cqh - var(--gutter) - 20px)); margin: 3.4cqh 0 3cqh; font-size: clamp(19px, 1.25vw, 28px); }
+.hero p { max-width: min(26em, calc(100cqw - 109cqh - var(--gutter) - 20px)); margin: 3.4cqh 0 3cqh; font-size: clamp(19px, 1.25vw, 28px); }
 .hero .btn { pointer-events: auto; }
-.hero .btn-row { max-width: calc(100cqw - 101cqh - var(--gutter)); }
+.hero .btn:not(.btn-main, :hover) { background: var(--cream); }
+.hero .btn-row { max-width: calc(100cqw - 110cqh - var(--gutter)); }
 .hero-art { position: absolute; right: 0; bottom: 0; height: 100cqh; width: 160cqh; }
 .hero-art svg { width: 100%; height: auto; }
 
-.hero-box { position: absolute; border: 2px solid var(--ink); transition: background-color .2s; }
+/* A real screen from Bibliothek, standing on the table with the other objects */
+.hero-phone { position: absolute; z-index: 1; left: 60.4%; top: 40.4%; width: 15.3%; aspect-ratio: 612 / 1200; overflow: hidden; border: .55cqh solid var(--ink); border-radius: 2.6cqh; background: #f4f0e4; box-shadow: 0 0 0 .22cqh #6d7099; }
+.hero-phone img { width: 100%; height: auto; }
+
+/* The line turns pale where it crosses the dark table. */
+.hero-box { position: absolute; border: 2px solid; border-image: linear-gradient(var(--ink) var(--table), var(--lavender) 0) 2; transition: background-color .2s; }
+.hero-box[href='#bibliothek'] { z-index: 2; }
 .hero-box:hover, .hero-box:focus-visible { background: rgb(255 250 236 / .28); outline-color: var(--ink); }
 .hero-box span { position: absolute; left: -2px; bottom: 100%; padding: 9px 11px; border: 2px solid var(--ink); border-bottom: 0; background: var(--c); font-size: 15px; font-weight: 600; line-height: 1; white-space: nowrap; }
-.hero-box.below span { left: auto; right: -2px; bottom: auto; top: 100%; border: 2px solid var(--ink); border-top: 0; }
 @media (prefers-reduced-motion: no-preference) { .hero-box { animation: annotate .8s var(--ease) calc(.25s + var(--i) * .22s) backwards; } }
 @keyframes annotate { from { clip-path: inset(-40px 100% 100% -4px); } to { clip-path: inset(-40px -80px -40px -4px); } }
 
-@media (max-width: 1000px) {
+@media (max-width: 1240px) {
   .hero { height: auto; container-type: normal; }
   .hero::before { display: none; }
   .hero-text { padding: 30px var(--gutter) 0; }
   .hero h1 { font-size: clamp(38px, 13.2vw, 118px); }
   .hero p { max-width: 32em; margin: 20px 0 24px; font-size: 18px; }
   .hero .btn-row { max-width: none; }
-  .hero-art { position: relative; height: auto; width: 158%; margin-left: -57%; margin-top: 6px; }
+  .hero-art { position: relative; height: auto; width: 150%; margin-left: -48%; margin-top: 6px; }
+  .hero-phone { border-width: clamp(3px, .8vw, 6px); border-radius: clamp(12px, 3vw, 24px); box-shadow: 0 0 0 2px #6d7099; }
+}
+@media (min-width: 1241px) and (max-width: 1400px) {
+  .hero p { font-size: 18px; margin: 2.6cqh 0 2.4cqh; }
+  .hero .btn-row { gap: 10px; }
+  .hero .btn { min-height: 46px; padding-inline: 16px; font-size: 17px; }
+}
+/* Small laptops and wide tablets: the drawing rises beside the text. */
+@media (min-width: 960px) and (max-width: 1240px) {
+  .hero-art { width: 110%; margin-left: -10%; margin-top: -20vw; }
 }
 @media (max-width: 560px) {
   .hero-box span { font-size: 13px; padding: 7px; }
+  .hero .btn-row { gap: 10px; }
+  .hero .btn { padding-inline: 14px; font-size: 16px; }
 }
 @media (max-width: 350px) { .hero-box span { font-size: 11.5px; padding: 6px 5px; } }

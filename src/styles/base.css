@@ -10,6 +10,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 a { color: inherit; }
 dt { font-weight: 600; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--cream); }
 
 .section { position: relative; padding: var(--space) var(--gutter); }
 .section-title { font-size: var(--title-l); }
@@ -24,8 +25,7 @@ dt { font-weight: 600; }
 .btn:active { transform: translateY(2px); }
 .btn-solid { background: var(--ink); color: var(--white); }
 .btn-solid:hover { background: var(--white); color: var(--ink); }
-.btn-main { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
-.btn-main:hover { background: var(--cobalt-deep); border-color: var(--cobalt-deep); color: #fff; }
+.btn-main { background: var(--coral); }
 .btn:focus-visible { outline-color: var(--ink); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 

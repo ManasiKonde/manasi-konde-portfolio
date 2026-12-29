@@ -1,21 +1,20 @@
-.tour { --w: clamp(230px, 21vw, 300px); container-type: inline-size; }
+.tour { --w: clamp(230px, 20vw, 320px); container-type: inline-size; }
 .tour button:focus-visible, .tour-track:focus-visible { outline-color: var(--ink); }
 .tour-names { display: flex; flex-wrap: wrap; gap: 8px; }
 .tour-names button { min-height: 44px; padding: 6px 11px; border: 2px solid var(--ink); border-radius: 4px; font-size: 16px; font-weight: 600; line-height: 1.2; transition: background-color .15s, color .15s; }
 .tour-names button:hover { background: rgb(255 255 255 / .35); }
 .tour-names button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
 
-/* The next screens run off the edge of the page. The padding lets the last one reach the start. */
-.tour-track { position: relative; display: flex; gap: 18px; margin: 22px calc(var(--gutter) * -1) 0 0; padding-right: calc(100cqw + var(--gutter) - var(--w)); height: calc(var(--w) * 1.93); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; border-bottom: 2px solid var(--ink); }
+/* Every screen is shown in full colour. The chosen one stands taller and carries its name. */
+.tour-track { position: relative; display: flex; gap: 18px; margin: 14px calc(var(--gutter) * -1) 0 0; padding-right: var(--gutter); height: calc(var(--w) * 1.86 + 34px); overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; border-bottom: 2px solid var(--ink); }
 .tour-track::-webkit-scrollbar { display: none; }
 .tour-track:focus-visible { outline-offset: -3px; }
-.tour-screen { flex: 0 0 var(--w); overflow: hidden; scroll-snap-align: start; border: 6px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0; background: #f4f0e4; cursor: pointer; }
-.tour-screen.is-active { cursor: default; }
-.tour-screen img { width: 100%; height: auto; opacity: .5; transition: opacity .35s; user-select: none; }
-.tour-screen:hover img { opacity: .75; }
-.tour-screen.is-active img { opacity: 1; }
+.tour-screen { flex: 0 0 var(--w); overflow: hidden; margin-top: 34px; border: 6px solid var(--ink); border-bottom: 0; border-radius: 22px 22px 0 0; background: #f4f0e4; cursor: pointer; transition: translate .35s var(--ease); }
+.tour-screen:hover { translate: 0 -10px; }
+.tour-screen.is-active { translate: 0 -22px; margin-bottom: -22px; cursor: default; }
+.tour-screen img { width: 100%; height: auto; user-select: none; }
 
-.tour-foot { display: flex; justify-content: space-between; align-items: start; gap: 16px 28px; padding: 18px 0 clamp(36px, 4vw, 56px); }
+.tour-foot { display: flex; justify-content: space-between; align-items: start; gap: 16px 28px; padding: 18px 0 clamp(28px, 3.4vw, 48px); }
 .tour-texts { display: grid; flex: 1; }
 .tour-texts p { grid-area: 1 / 1; max-width: 34em; font-size: 17px; line-height: 1.5; visibility: hidden; opacity: 0; transition: opacity .25s; }
 .tour-texts p.is-active { visibility: visible; opacity: 1; }
@@ -28,7 +27,17 @@
 @media (max-width: 900px) { .tour { --w: clamp(218px, 62vw, 300px); } }
 @container (max-width: 480px) {
   .tour-names { gap: 6px; }
-  .tour-track { gap: 12px; margin: 16px calc(var(--gutter) * -1) 0; padding-left: var(--gutter); scroll-padding-left: var(--gutter); }
+  .tour-track { gap: 12px; margin: 8px calc(var(--gutter) * -1) 0; padding-left: var(--gutter); scroll-snap-type: x proximity; }
+  .tour-screen { scroll-snap-align: center; }
   .tour-foot { flex-direction: column-reverse; align-items: stretch; padding-top: 12px; }
   .tour-arrows { justify-content: space-between; }
 }
+
+.project:not(.is-wide) .tour { --w: clamp(230px, 23vw, 360px); }
+@media (max-width: 900px) { .project:not(.is-wide) .tour { --w: clamp(218px, 62vw, 300px); } }
+/* The drawing stops at the line the phones stand on, and stays behind the names. */
+.tour-stage { position: relative; clip-path: inset(-300px -100vw 0); }
+.tour-names { position: relative; z-index: 1; }
+
+/* Across the whole page */
+.is-wide .tour-track { margin-left: calc(var(--gutter) * -1); padding-left: var(--gutter); }

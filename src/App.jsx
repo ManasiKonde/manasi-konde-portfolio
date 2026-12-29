@@ -17,8 +17,8 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <About />
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Reading />
       </main>

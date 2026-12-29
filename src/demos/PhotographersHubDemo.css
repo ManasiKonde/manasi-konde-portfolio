@@ -47,3 +47,5 @@
   .ph-picker-foot { display: flex; justify-content: flex-end; gap: 12px; padding: 4px 16px 14px; font-size: 15px; font-weight: 700; line-height: 22px; letter-spacing: .04em; text-transform: uppercase; color: #0a7451; }
   .ph-picker-foot span { padding: 8px 12px; }
 }
+/* On a phone the stage is barely wider than the device, which would cut its shadow into a box. */
+@container (max-width: 459px) { .ph .ph-phone, .ph .ph-phone * { box-shadow: none; } }
