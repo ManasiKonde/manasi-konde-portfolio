@@ -16,3 +16,4 @@
 @media (max-width: 760px) { .skills-index { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .skills-index { gap: 34px 20px; } .skills h3 { font-size: 22px; } .skills li { font-size: 16px; } }
 @media (max-width: 340px) { .skills-index { grid-template-columns: 1fr; } }
+.skills-filter .skills-count { margin-top: 14px; font-weight: 600; }

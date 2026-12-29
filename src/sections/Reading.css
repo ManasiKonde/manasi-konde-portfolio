@@ -3,7 +3,11 @@
 .reading-lead { font-size: var(--text-l); font-weight: 600; margin-bottom: 10px; }
 
 /* An open book, lying on a pile of the others */
-.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(330px, 27vw, 440px); margin: 0 3%; background: var(--cream); color: var(--ink); }
+.spread { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(330px, 27vw, 440px); margin: 0 3%; background: var(--cream); color: var(--ink); grid-area: 1 / 1; visibility: hidden; }
+.spreads { display: grid; }
+.spread.is-open { visibility: visible; }
+.spread .page > * { opacity: 0; transition: opacity .3s; }
+.spread.is-open .page > * { opacity: 1; }
 .page { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 2.8vw, 42px); }
 .page + .page { border-left: 2px solid #e0cc9d; }
 .page-label { font-weight: 600; }

@@ -23,7 +23,7 @@ export function Skills() {
             <button key={place} type="button" aria-pressed={pinned === place} className={lit === place ? 'lit' : ''} onClick={() => setPinned(pinned === place ? null : place)} {...preview(place)}>{place}</button>
           ))}
         </div>
-        <p className="sr-only" aria-live="polite">{pinned && `${count(pinned)} skills highlighted for ${pinned}`}</p>
+        <p className="skills-count" aria-live="polite">{pinned ? `${count(pinned)} skills highlighted for ${pinned}` : 'All skills'}</p>
       </div>
       <div className="skills-index">
         {skills.map(({ group, items }) => (

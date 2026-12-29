@@ -1,7 +1,0 @@
-.strip { --h: clamp(480px, 44vw, 640px); --w: calc(var(--h) * .497); display: flex; gap: 10px; height: var(--h); margin-top: 4px; }
-.strip-screen { flex: 1 1 0; overflow: hidden; border: 5px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0; background: #fafafa; cursor: pointer; transition: flex-basis .5s var(--ease); }
-.strip-screen.is-active { flex: 0 0 var(--w); cursor: default; }
-.strip-screen img { width: calc(var(--w) - 10px); max-width: none; height: auto; opacity: .55; transition: opacity .3s; }
-.strip-screen:hover img { opacity: .85; }
-.strip-screen.is-active img { opacity: 1; }
-@media (max-width: 900px) { .strip { --h: clamp(330px, 118vw, 700px); gap: 8px; } }

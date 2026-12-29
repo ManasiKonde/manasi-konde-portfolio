@@ -2,6 +2,13 @@
 .projects > .section-title { padding: var(--space) var(--gutter) clamp(32px, 3.6vw, 52px); }
 .projects h4 { margin: 0; font: 600 var(--text-m)/1.4 var(--sans); }
 
+/* A way straight to each project, in its own colour */
+.project-index { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 var(--gutter) clamp(40px, 4.4vw, 64px); }
+.project-index a { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 100%; padding: 16px 20px; background: var(--c); font-weight: 600; line-height: 1.3; text-decoration: none; }
+.project-index small { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; }
+.project-index svg { flex: none; transition: transform .25s var(--ease); }
+.project-index a:hover svg { transform: translateY(5px); }
+
 .project { background: var(--c); padding: clamp(28px, 4.4vw, 68px) var(--gutter) 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 5vw, 84px); overflow: hidden; }
 .project > header { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: clamp(24px, 3vw, 44px); }
 .project > header h3 { font-size: var(--title-xl); line-height: .88; letter-spacing: -.012em; }
@@ -18,11 +25,6 @@
 
 .project-parts { grid-column: 1 / -1; position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px clamp(20px, 2.4vw, 40px); margin: 0 calc(var(--gutter) * -1); padding: 28px var(--gutter) clamp(36px, 4vw, 56px); border-top: 2px solid var(--ink); background: var(--c); }
 .project-parts p { margin-top: 4px; font-size: 16px; line-height: 1.5; }
-.project-parts button { min-height: 44px; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 4px; transition: background-color .15s, color .15s; }
-.project-parts button:hover { background: rgb(255 255 255 / .35); }
-.project-parts button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
-.project-parts button:focus-visible { outline-color: var(--ink); }
-.has-screens .project-parts p { margin-top: 10px; }
 
 .also { display: grid; grid-template-columns: 5fr 7fr; gap: 24px clamp(32px, 6vw, 100px); padding: clamp(56px, 6vw, 96px) var(--gutter); }
 .also h3 { font-size: var(--title-m); }
@@ -30,6 +32,7 @@
 .also li { border-top: 2px solid var(--ink); padding-top: 12px; }
 
 @media (max-width: 900px) {
+  .project-index { grid-template-columns: 1fr; gap: 8px; }
   .project, .also { grid-template-columns: minmax(0, 1fr); }
   .project > * { grid-column: 1 !important; grid-row: auto !important; }
 }

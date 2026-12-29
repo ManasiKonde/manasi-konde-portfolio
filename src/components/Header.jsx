@@ -10,6 +10,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const active = useActiveId(ids);
   const toggle = useRef(null);
+  const here = nav.find((item) => item.id === active)?.label;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -23,8 +24,9 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`header ${open ? 'is-open' : ''}`}>
+    <header className={`header ${open ? 'is-open' : ''}`} onBlur={(e) => e.relatedTarget && !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
       <a className="header-name" href="#top" onClick={() => setOpen(false)}>{site.name}</a>
+      {here && !open && <span className="header-here" aria-hidden="true">{here}</span>}
       <button ref={toggle} className="header-toggle" type="button" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         {open ? 'Close' : 'Menu'}

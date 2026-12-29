@@ -1,12 +1,11 @@
-import { useState } from 'react';
+import { ArrowDown } from 'lucide-react';
 import { alsoMade, projects } from '../content/projects.js';
 import { ButtonLink } from '../components/ButtonLink.jsx';
-import { ScreenStrip } from '../components/ScreenStrip.jsx';
+import { ScreenTour } from '../components/ScreenTour.jsx';
 import { ProductDemo } from '../components/ProductDemo.jsx';
 import './Projects.css';
 
 function Project({ project }) {
-  const [active, setActive] = useState(0);
   const screens = project.parts.every((part) => part.shot);
   return (
     <article className={`project ${screens ? 'has-screens' : ''}`} id={project.id} style={{ '--c': project.color }} aria-labelledby={`${project.id}-title`}>
@@ -22,27 +21,22 @@ function Project({ project }) {
         <dl>
           <div><dt>Problem</dt><dd>{project.problem}</dd></div>
           <div><dt>What I did</dt><dd>{project.credit}</dd></div>
+          {project.detail && <div><dt>Under the hood</dt><dd>{project.detail}</dd></div>}
           <div><dt>Built with</dt><dd>{project.stack.join(', ')}</dd></div>
         </dl>
         <ButtonLink href={project.repo} kind="solid">Code on GitHub<span className="sr-only">: {project.title}</span></ButtonLink>
         <p className="project-note">{project.caption} {project.status}</p>
       </div>
       <div className="project-show">
-        {screens && <ScreenStrip project={project} active={active} onSelect={setActive} />}
+        {screens && <ScreenTour title={project.title} parts={project.parts} />}
         {project.demo && <ProductDemo name={project.demo} />}
         {project.image && <img src={project.image.src} alt={project.image.alt} width={project.image.width} height={project.image.height} loading="lazy" />}
       </div>
-      <ul className="project-parts" aria-label={`Parts of ${project.title}`}>
-        {project.parts.map((part, i) => (
-          <li key={part.label}>
-            <h4>{screens
-              ? <button type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{part.label}</button>
-              : part.label}
-            </h4>
-            <p>{part.text}</p>
-          </li>
-        ))}
-      </ul>
+      {!screens && (
+        <ul className="project-parts" aria-label={`Parts of ${project.title}`}>
+          {project.parts.map((part) => <li key={part.label}><h4>{part.label}</h4><p>{part.text}</p></li>)}
+        </ul>
+      )}
     </article>
   );
 }
@@ -52,6 +46,13 @@ export function Projects() {
     <section className="projects" id="projects" aria-labelledby="projects-title">
       <span id="work" className="alias" />
       <h2 id="projects-title" className="section-title">Projects</h2>
+      <ul className="project-index" aria-label="Jump to a project">
+        {projects.map((project) => (
+          <li key={project.id} style={{ '--c': project.color }}>
+            <a href={`#${project.id}`}><span>{project.title}<small>{project.kind}</small></span><ArrowDown size={22} aria-hidden="true" /></a>
+          </li>
+        ))}
+      </ul>
       {projects.map((project) => <Project key={project.id} project={project} />)}
       <div className="also">
         <h3>Also made</h3>

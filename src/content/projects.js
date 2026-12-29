@@ -1,5 +1,5 @@
-// Featured projects. `demo` names an animated recreation in src/demos.
-// A project whose parts each have a `shot` shows those real screenshots instead.
+// Featured projects. A project whose parts each have a `shot` shows them as a tour of real screens.
+// `demo` names an animated recreation in src/demos, for a project without screenshots.
 // `color` is the project's own colour everywhere on the site.
 export const projects = [
   {
@@ -7,20 +7,22 @@ export const projects = [
     title: 'Bibliothek',
     kind: 'Mobile marketplace, 2026',
     color: 'var(--bibliothek)',
-    demo: 'bibliothek',
-    caption: 'Recreated from the app’s own screens, with sample listings.',
+    caption: 'Real screens from the working app.',
     logo: { src: '/assets/images/projects/bibliothek-logo.webp', alt: 'Bibliothek logo' },
     problem: 'Buying a used book online often means hoping it is in the condition the seller claims.',
     summary: 'Bibliothek lets readers buy, sell and rent second-hand books, with real photos and honest condition notes on every listing.',
-    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'Razorpay'],
+    stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
+    detail: 'The database checks every change. Row level security decides who can see or edit each record, so the app itself never has to be trusted.',
     credit: 'Designed and developed by me, with an onboarding screen contributed by a collaborator.',
     repo: 'https://github.com/ManasiKonde/bibliothek',
     parts: [
-      { label: 'Listings', text: 'Sellers add photos, price, condition and damage flags. Buyers search, filter by condition and sort by price.' },
-      { label: 'Rentals', text: 'A fee and a security deposit, with extensions, photographed returns, late and damage fees, and deposit refunds.' },
-      { label: 'Messages', text: 'Buyers and sellers talk in a separate conversation for each book, with unread counts and an inbox.' },
-      { label: 'Payments', text: 'Supabase Edge Functions create and verify each Razorpay payment on the server, not on the phone.' },
-      { label: 'Data rules', text: 'A PostgreSQL schema with Row Level Security, so access is decided in the database itself.' },
+      { label: 'Browse', text: 'Search by title, filter by condition and sort by price. Sold books are faded and marked.', shot: { src: '/assets/images/projects/bibliothek-browse.webp', width: 612, height: 1230, alt: 'Bibliothek home screen with a search bar, condition filters and four books, one of them marked as sold' } },
+      { label: 'Listing', text: 'Photos of the actual copy, its condition, any highlights or annotations, and a note from the seller.', shot: { src: '/assets/images/projects/bibliothek-listing.webp', width: 612, height: 1230, alt: 'Listing for Fourth Wing with a photo of the book, condition Very Good, notes for highlights and annotations, and a Request to buy button' } },
+      { label: 'Request', text: 'A buyer asks first. When the seller accepts, the book leaves the market and other requests for it are declined.', shot: { src: '/assets/images/projects/bibliothek-request.webp', width: 612, height: 1230, alt: 'Order details with a dialog asking the seller to accept a purchase request' } },
+      { label: 'Sell', text: 'Choose a condition, tap any damage that applies and add up to five photos.', shot: { src: '/assets/images/projects/bibliothek-sell.webp', width: 612, height: 1230, alt: 'Form for listing a book, with Highlights and Annotations selected and four photos added' } },
+      { label: 'Rent', text: 'Due date, rules, deposit and penalties are agreed up front and stay visible for the whole rental.', shot: { src: '/assets/images/projects/bibliothek-rent.webp', width: 612, height: 1230, alt: 'Rental details showing the due date, six rules for care of the book, penalties, fee and deposit' } },
+      { label: 'Messages', text: 'One conversation per person for each book, with unread counts.', shot: { src: '/assets/images/projects/bibliothek-messages.webp', width: 612, height: 1230, alt: 'Inbox with three conversations, each shown with the cover of its book' } },
+      { label: 'Returns', text: 'Within seven days of delivery a buyer can ask to return a book and say why. The seller approves or rejects it.', shot: { src: '/assets/images/projects/bibliothek-returns.webp', width: 612, height: 1230, alt: 'My Orders screen with a form asking why the buyer wants to return Never Lie' } },
     ],
   },
   {

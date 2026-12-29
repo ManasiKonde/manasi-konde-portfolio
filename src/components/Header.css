@@ -6,13 +6,17 @@
 .header nav li:last-child a { padding: 11px 18px; border-radius: 4px; background: var(--cobalt); color: #fff; font-weight: 600; transition: background-color .15s; }
 .header nav li:last-child a:hover { background: var(--cobalt-deep); }
 .header nav li:last-child a:focus-visible { outline-color: var(--ink); }
-.header-toggle { display: none; }
+.header-toggle, .header-here { display: none; }
 
 @media (max-width: 900px) {
+  /* The page behind the open menu stays where it is. */
+  html:has(.header.is-open) { overflow: hidden; }
+  .header-here { display: block; margin-left: auto; margin-right: 18px; font-size: 16px; }
   .header-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
-  .header nav { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; background: var(--cream); padding: 20px var(--gutter) 40px; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
+  .header nav { position: absolute; inset: 100% 0 auto; height: calc(100dvh - var(--header)); overflow-y: auto; overscroll-behavior: contain; background: var(--cream); padding: 20px var(--gutter) 40px; visibility: hidden; opacity: 0; transition: opacity .2s, visibility .2s; }
   .header.is-open nav { visibility: visible; opacity: 1; }
   .header ul { flex-direction: column; align-items: flex-start; gap: 0; }
   .header nav a { font: 400 38px/1.1 var(--display); padding: 11px 0; }
   .header nav li:last-child a { font: 600 20px/1.2 var(--sans); padding: 15px 26px; margin-top: 18px; }
 }
+@media (max-width: 380px) { .header-here { display: none; } }

@@ -6,8 +6,10 @@ import { Projects } from './sections/Projects.jsx';
 import { Skills } from './sections/Skills.jsx';
 import { Reading } from './sections/Reading.jsx';
 import { Contact } from './sections/Contact.jsx';
+import { useOpenAtHash } from './hooks/useOpenAtHash.js';
 
 export default function App() {
+  useOpenAtHash();
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>

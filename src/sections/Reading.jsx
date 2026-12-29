@@ -5,7 +5,6 @@ import './Reading.css';
 
 export function Reading() {
   const [active, setActive] = useState(0);
-  const book = books[active];
   return (
     <section className="section reading" id="reading" aria-labelledby="reading-title">
       <span id="beyond" className="alias" />
@@ -17,18 +16,21 @@ export function Reading() {
         </div>
       </div>
       <div className="reading-book">
-        <div className="spread" aria-live="polite">
-          <div className="page">
-            <p className="page-label">{book.label}</p>
-            <div>
-              {book.original && <p className="page-original" lang="mr">{book.original}</p>}
-              <h3>{book.title}</h3>
-              <p>{book.author}</p>
+        {/* All the books lie on top of each other, so choosing one never moves the page. */}
+        <div className="spreads" aria-live="polite">
+          {books.map((book, i) => (
+            <div key={book.id} className={`spread ${i === active ? 'is-open' : ''}`}>
+              <div className="page">
+                <p className="page-label">{book.label}</p>
+                <div>
+                  {book.original && <p className="page-original" lang="mr">{book.original}</p>}
+                  <h3>{book.title}</h3>
+                  <p>{book.author}</p>
+                </div>
+              </div>
+              <div className="page"><p className="page-note">{book.note}</p></div>
             </div>
-          </div>
-          <div className="page">
-            <p className="page-note">{book.note}</p>
-          </div>
+          ))}
         </div>
         <ul className="pile" aria-label="Choose a book">
           {books.map((b, i) => (

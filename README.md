@@ -10,11 +10,11 @@ A colourful editorial portfolio. Manasi has worked on labelling and evaluating i
 
 - **Type:** Rozha One for headings and Marathi book titles, Instrument Sans for everything else.
 - **Colour:** cobalt, coral, lavender, sage, cream, ink and a neutral white. All values are in `src/styles/tokens.css`. Coral, lavender and sage are backgrounds for ink text. They are too pale to be text themselves.
-- **Motion:** two short product demos show how the apps work. They load only when scrolled to, can be stopped, and stay still when a visitor prefers reduced motion.
+- **Motion:** screenshots slide when a visitor swipes or chooses one. One short demo shows how Photographers Hub works; it loads only when scrolled to, can be stopped, and stays still when a visitor prefers reduced motion.
 
 ## Technology
 
-React, Vite, plain CSS and Lucide icons. The product demos use a few files from [Stageshow](src/stageshow/LICENSE) (MIT), copied into `src/stageshow/`. There is no backend or tracking.
+React, Vite, plain CSS and Lucide icons. The product demo uses a few files from [Stageshow](src/stageshow/LICENSE) (MIT), copied into `src/stageshow/`. There is no backend or tracking.
 
 ## Run it
 
@@ -44,8 +44,8 @@ public/assets/        Fonts, icons, images and ASSETS.md (sources and licences)
 src/content/          All the words and data. Start here to edit.
 src/sections/         One component and one stylesheet per section
 src/components/       Shared pieces: header, buttons, screenshots, demo frame
-src/demos/            Animated recreations of the project apps
-src/stageshow/        The parts of Stageshow the demos use, unchanged
+src/demos/            Animated recreation of Photographers Hub
+src/stageshow/        The parts of Stageshow the demo uses, unchanged
 src/illustrations/    Original SVG drawings
 src/hooks/            Active-section tracking
 src/styles/           Design tokens and base styles

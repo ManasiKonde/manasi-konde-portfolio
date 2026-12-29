@@ -3,10 +3,6 @@ import { Pause, Play } from 'lucide-react';
 import './ProductDemo.css';
 
 const demos = {
-  bibliothek: {
-    Demo: lazy(() => import('../demos/BibliothekDemo.jsx')),
-    label: 'Animated recreation of Bibliothek: a search for Mrutyunjay finds two copies, the Good filter leaves one, and its listing opens with photos, price, seller and condition notes.',
-  },
   'photographers-hub': {
     Demo: lazy(() => import('../demos/PhotographersHubDemo.jsx')),
     label: 'Animated recreation of Photographers Hub: a client opens a photographer’s profile, picks 16 July in the date picker, checks the date, and is told they will hear back once it is confirmed.',
